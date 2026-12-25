@@ -48,9 +48,40 @@ button:focus-visible,select:focus-visible,input:focus-visible{
 }
 
 .wrap{max-width:1180px;margin:0 auto;padding:18px 14px 48px}
-header{padding:4px 2px 16px}
-h1{font-size:1.65rem;line-height:1.25;margin:0 0 7px}
-.sub{margin:0;color:var(--muted);font-size:14px}
+.tools-back{
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  color:#2c4130;
+  font-size:.9rem;
+  font-weight:700;
+  text-underline-offset:3px;
+}
+.site-header{
+  margin-bottom:12px;
+  padding:12px 16px;
+  border-radius:14px;
+  background:#2c4130;
+  color:#fffdf8;
+}
+.site-brand{margin:0 0 2px;color:#e1ebdb;font-size:.8rem;font-weight:700}
+h1{font-size:clamp(1.3rem,4vw,1.65rem);line-height:1.25;margin:0 0 5px}
+.sub{margin:0;color:#e1ebdb;font-size:14px}
+.battle-select-field{margin-top:12px}
+.search-options{margin-top:8px}
+.search-options summary{
+  min-height:38px;
+  padding-block:7px;
+  color:#2c4130;
+  cursor:pointer;
+  font-size:.9rem;
+  font-weight:700;
+}
+.search-options[open] summary{margin-bottom:8px}
+.tools-back:focus-visible,.search-options summary:focus-visible{
+  outline:3px solid #49704c;
+  outline-offset:2px;
+}
 
 .draft{
   margin:14px 0;
