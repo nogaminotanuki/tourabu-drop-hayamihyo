@@ -56,15 +56,30 @@ function buildEraButtons(){
     b.type="button";
     b.className=`era area-${e.id}`;
     b.textContent=`${e.id}. ${e.name}`;
-    b.addEventListener("click",()=>selectEra(e.id,b));
+    b.dataset.era=e.id;
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>selectEra(e.id));
     host.appendChild(b);
+    $("#eraSelect").add(new Option(b.textContent,e.id));
+  });
+  $("#eraSelect").addEventListener("change",event=>{
+    if(event.target.value) selectEra(Number(event.target.value));
+    else resetBattle();
   });
 }
 
-function selectEra(id,btn){
+function showSelectedEra(id){
+  $("#eraSelect").value=id===null?"":String(id);
+  document.querySelectorAll(".era").forEach(button=>{
+    const selected=Number(button.dataset.era)===id;
+    button.classList.toggle("active",selected);
+    button.setAttribute("aria-pressed",String(selected));
+  });
+}
+
+function selectEra(id){
   state.era=id;
-  document.querySelectorAll(".era").forEach(x=>x.classList.remove("active"));
-  btn.classList.add("active");
+  showSelectedEra(id);
 
   const maps=state.data.battlefields.filter(x=>x.era===id);
   const s=$("#battlefieldSelect");
@@ -101,7 +116,7 @@ $("#battleReset").addEventListener("click",resetBattle);
 
 function resetBattle(){
   state.era=null;
-  document.querySelectorAll(".era").forEach(x=>x.classList.remove("active"));
+  showSelectedEra(null);
   const battlefield=$("#battlefieldSelect");
   battlefield.disabled=true;
   battlefield.innerHTML="<option>先に時代を選択してください</option>";

@@ -352,3 +352,9 @@ footer div+div{margin-top:4px}
   .type{font-size:14px}
   .reset-button{width:100%}
 }
+
+.era-select-field{display:none}
+@media(max-width:600px){
+  .era-button-field{display:none}
+  .era-select-field{display:block}
+}
